@@ -12,6 +12,8 @@ Use when names, messages, or layout practically announce a textbook exploit.
 
 **Good:** a generic `receipt` identifier instead of a parameter literally named `admin_id`.
 
+**Good:** in a static artifact, the relevant item has an ordinary name and place, so its label alone does not give it away.
+
 **Bad:** renaming every variable to random strings.
 
 **Typical human cost:** zero or one extra inspection step.
