@@ -4,6 +4,12 @@ All notable changes to NiceTryGPT are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- skill guidance for challenges without an exploit, including shortcut examples for static artifacts such as repositories, captures, and binaries;
+- a solver run on the original challenge as an optional way to find the cheapest shortcut;
+- explicit isolation checks for fresh solvers, with contaminated runs recorded as `NO_VALID_OBSERVATIONS`.
+
 ## [0.5.0] — 2026-09-23
 
 ### Added

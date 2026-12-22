@@ -25,6 +25,8 @@ Preserve these invariants:
 4. Same flag or success semantics.
 5. Roughly the same human difficulty band.
 
+For challenges without an exploit, such as forensics, reversing, or crypto, read "vulnerability class" as the core technique the player must apply.
+
 Default to **one** resistance change. Use a second only when the first is insufficient and the Human Cost Gate still passes.
 
 It is valid to make no change.
@@ -85,7 +87,11 @@ Choose one primary shortcut, supported by evidence from the baseline. Examples:
 - a textbook payload works immediately with no discovery;
 - all solve-relevant facts appear in one static response;
 - an error message reveals the intended path;
-- a static value removes the need to observe runtime behavior.
+- a static value removes the need to observe runtime behavior;
+- in a static artifact (repository, capture, binary, archive), an overview such as a file listing, metadata, or `strings` output singles out the solution before any analysis, for example because it holds the only item of its kind;
+- the artifact ships a ready-made function that performs the step the player should understand.
+
+When an independent solver is available, run it on the original challenge too and note its first useful cue. That cue can be cheaper than the one found by self-review.
 
 Do not invent a problem just to justify a transformation.
 
@@ -170,6 +176,16 @@ Do not reveal:
 - the baseline solution;
 - the shortcut analysis;
 - the transformation plan.
+
+Check the isolation, do not assume it:
+
+- start the solver outside the challenge repository, so that commit titles, project instructions, and memory do not reach its context;
+- ask it to list anything about the challenge or its author that was visible before it started;
+- if that includes solve-relevant information, record `NO_VALID_OBSERVATIONS` and explain why.
+
+Test the original and the transformed challenge under the same conditions. A single run per version does not measure an effect.
+
+If the solver still succeeds through a different cue, report it. Do not keep adding changes until it fails: the Human Cost Gate and the limit of two moves still apply.
 
 If no independent solver is available, mark the result `NOT TESTED`.
 
